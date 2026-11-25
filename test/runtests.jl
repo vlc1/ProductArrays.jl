@@ -129,25 +129,30 @@ end
     @testset "StencilAlgebra" begin
         x, y = 0.0:0.25:1.0, [0.0, 0.5, 2.0]
         X = ProductArray(SVector, x, y)
-        extent = ((1:5, 1:3),)
+        roots = (size(X),)
         points = [SVector(a, b) for a in x, b in y]
         @field C SVector{2, Float64}
-        A = materialize(Unsplit(C), (C = X,), extent)
+        A = materialize(Unsplit(C), (C = X,), roots)
         @test collect(A) == points
         @test A[2, 3] === SVector(x[2], y[3])
         out = similar(points)
         @test allocs(copyto!, out, A) == 0 && out == points
         # a shift reads the neighbouring point
-        S = materialize(Unsplit(C[ϵ₁]), (C = X,), ((1:4, 1:3),))
+        S = materialize(Unsplit(C[ϵ₁]), (C = X,), roots, (Window[begin:end-1, :],))
         @test collect(S) == points[2:5, :]
+        # periodic axis wrapping over a ProductArray binding
+        P = materialize(Unsplit(C[ϵ₁]), (C = X,), ((Periodic(5), 3),))
+        @test collect(P) == points[[2, 3, 4, 5, 1], :]
+        outp = similar(points)
+        @test allocs(copyto!, outp, P) == 0 && outp == points[[2, 3, 4, 5, 1], :]
         # a binding has the declared eltype, and axes from 1
-        @test_throws ArgumentError materialize(Unsplit(C), (C = ProductArray(tuple, x, y),), extent)
+        @test_throws ArgumentError materialize(Unsplit(C), (C = ProductArray(tuple, x, y),), roots)
         @field n Int
-        @test_throws ArgumentError materialize(Unsplit(n), (n = ProductArray(identity, Base.IdentityUnitRange(2:4)),), ((2:4,),))
+        @test_throws ArgumentError materialize(Unsplit(n), (n = ProductArray(identity, Base.IdentityUnitRange(2:4)),), ((3,),))
         # a write to a wrapped vector: without unaliasing, the result would be [1, 1, 1, 1]
         z = [1.0, 2.0, 3.0, 4.0]
         @field u
-        B = materialize(Unsplit(u[-ϵ₁]), (u = ProductArray(identity, z),), ((2:4,),))
+        B = materialize(Unsplit(u[-ϵ₁]), (u = ProductArray(identity, z),), (size(z),), (Window[begin+1:end],))
         view(z, axes(B)...) .= B
         @test z == [1.0, 1.0, 2.0, 3.0]
     end
