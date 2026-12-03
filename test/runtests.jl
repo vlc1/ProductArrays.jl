@@ -1,5 +1,5 @@
 using ProductArrays, Test
-using Adapt, Aqua, JLArrays, StaticArrays, StencilAlgebra
+using Adapt, Aqua, JLArrays, StaticArrays, StencilCalculus
 import JET
 
 # JET loads stubs on unsupported Julia prereleases, where @test_opt throws;
@@ -126,7 +126,7 @@ end
         JLArrays.allowscalar(true)
     end
 
-    @testset "StencilAlgebra" begin
+    @testset "StencilCalculus" begin
         x, y = 0.0:0.25:1.0, [0.0, 0.5, 2.0]
         X = ProductArray(SVector, x, y)
         roots = (size(X),)

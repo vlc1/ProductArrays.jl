@@ -76,14 +76,14 @@ arrays, so do not write it into one of them.
   `copyto!`, stay correct when the destination is one of the vectors. Ranges
   hold no memory.
 
-## With StencilAlgebra
+## With StencilCalculus
 
-A `ProductArray` binds to a [StencilAlgebra](https://github.com/vlc1/StencilAlgebra.jl)
+A `ProductArray` binds to a [StencilCalculus](https://github.com/vlc1/StencilCalculus.jl)
 field of the same eltype. Bindings must be indexed from 1, so the vectors must be
 too:
 
 ```julia
-using ProductArrays, StaticArrays, StencilAlgebra
+using ProductArrays, StaticArrays, StencilCalculus
 
 x, y = 0.0:0.25:1.0, 0.0:0.5:2.0
 X = ProductArray(SVector, x, y)
@@ -117,7 +117,7 @@ Version 0.2 is a rewrite, and it breaks existing code:
 
 ## Development
 
-The tests use StencilAlgebra, so they need access to the `VLC` registry:
+The tests use StencilCalculus, so they need access to the `VLC` registry:
 
 ```
 pkg> test

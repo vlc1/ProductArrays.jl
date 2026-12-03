@@ -39,13 +39,13 @@ jobs:
         with:
           version: ${{ matrix.version }}
           arch: ${{ matrix.arch }}
-      # the test environment needs StencilAlgebra, through the private registry
+      # the test environment needs StencilCalculus, through the private registry
       - uses: webfactory/ssh-agent@v0.10.0
         with:
           ssh-private-key: |
             ${{ secrets.VLCREGISTRY_KEY }}
-            ${{ secrets.ALGEBRACORE_KEY }}
-            ${{ secrets.STENCILALGEBRA_KEY }}
+            ${{ secrets.CALCULUSCORE_KEY }}
+            ${{ secrets.STENCILCALCULUS_KEY }}
       # after the keys: the cache updates the registries it restores
       - uses: julia-actions/cache@v3
       # a fresh clone of VLC: on Julia pre, the cached shallow clone fails to
