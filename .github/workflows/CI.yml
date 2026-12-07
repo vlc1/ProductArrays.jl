@@ -44,16 +44,19 @@ jobs:
         with:
           ssh-private-key: |
             ${{ secrets.VLCREGISTRY_KEY }}
+            ${{ secrets.ADELIEREGISTRY_KEY }}
             ${{ secrets.CALCULUSCORE_KEY }}
             ${{ secrets.STENCILCALCULUS_KEY }}
       # after the keys: the cache updates the registries it restores
       - uses: julia-actions/cache@v3
-      # a fresh clone of VLC: on Julia pre, the cached shallow clone fails to
+      # fresh clones of the registries: on Julia pre, the cached shallow clone fails to
       # rebase on origin/main and stays stale
-      - run: rm -rf ~/.julia/registries/VLC
+      - run: rm -rf ~/.julia/registries/VLC ~/.julia/registries/AdelieRegistry
       - uses: julia-actions/julia-buildpkg@v1
         with:
-          localregistry: git@github.com:vlc1/VLCRegistry.git
+          localregistry: |
+            git@github.com:vlc1/VLCRegistry.git
+            https://github.com/adelie-framework/AdelieRegistry.git
           git_cli: true
       - uses: julia-actions/julia-runtest@v1
         with:
