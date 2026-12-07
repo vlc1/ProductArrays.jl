@@ -78,7 +78,7 @@ arrays, so do not write it into one of them.
 
 ## With StencilCalculus
 
-A `ProductArray` binds to a [StencilCalculus](https://github.com/vlc1/StencilCalculus.jl)
+A `ProductArray` binds to a [StencilCalculus](https://github.com/adelie-framework/StencilCalculus.jl)
 field of the same eltype. Bindings must be indexed from 1, so the vectors must be
 too:
 
